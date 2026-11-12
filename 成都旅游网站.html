@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="成都三日旅行指南，发现天府之国的熊猫、美食与慢生活。">
+  <title>天府之国·成都 | 成都旅行指南</title>
+  <link rel="stylesheet" href="成都旅游网站.css">
+</head>
+<body>
+  <!-- 顶部导航：点击菜单可以跳转到对应页面板块 -->
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a class="brand" href="#home" aria-label="成都旅行指南首页">
+        <span class="brand-mark" aria-hidden="true">蓉</span>
+        <span>成都旅行指南</span>
+      </a>
+      <nav aria-label="主导航">
+        <ul class="nav-links">
+          <li><a href="#home">首页</a></li>
+          <li><a href="#attractions">景点推荐</a></li>
+          <li><a href="#food">成都美食</a></li>
+          <li><a href="#itinerary">行程攻略</a></li>
+          <li><a href="#contact">联系我们</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- 首屏横幅使用城市风光照片 -->
+    <section class="hero" id="home" aria-labelledby="hero-title">
+      <img class="hero-image" src="https://images.unsplash.com/photo-1519501025264-65ba15a82390?auto=format&amp;fit=crop&amp;w=1920&amp;q=85" alt="成都城市风光" fetchpriority="high">
+      <div class="hero-content">
+        <span class="hero-kicker">一座来了就不想离开的城市</span>
+        <h1 id="hero-title">天府之国·成都</h1>
+        <p>在茶香与烟火气之间，遇见悠闲的成都。看憨态可掬的大熊猫，漫步千年古巷，再用一顿热辣鲜香的川味美食，开启你的天府之旅。</p>
+        <a class="hero-button" href="#attractions">开启成都之旅　→</a>
+      </div>
+      <!-- CSS 绘制的川西飞檐与灯笼装饰 -->
+      <div class="hero-scene" aria-hidden="true">
+        <span class="scene-lantern">🏮</span>
+        <span class="scene-eaves"></span>
+        <span>🐼</span>
+        <span class="scene-lantern">🏮</span>
+      </div>
+    </section>
+
+    <!-- 导游视频素材与本 HTML 文件放在同一个文件夹，点击按钮可切换视频 -->
+    <section class="guide-video-section" id="guide-video">
+      <div class="container">
+        <div class="section-heading">
+          <span class="eyebrow">CHENGDU VIDEO GUIDE</span>
+          <h2>跟随视频，漫游成都</h2>
+          <p>播放本地导游视频，先睹为快，再开启蓉城之旅</p>
+        </div>
+        <div class="video-layout">
+          <div class="video-frame">
+            <video id="guideVideo" controls playsinline preload="none" poster="https://images.unsplash.com/photo-1519501025264-65ba15a82390?auto=format&amp;fit=crop&amp;w=1200&amp;q=80">
+              <source id="guideVideoSource" src="3196d4883b2ed27169af16e37f43c080.mp4" type="video/mp4">
+              你的浏览器暂不支持 HTML5 视频，请更换现代浏览器打开。
+            </video>
+            <div class="video-caption">
+              <strong>成都导游视频 · 素材 01</strong>
+              <span>使用播放器控制播放、暂停与音量</span>
+            </div>
+          </div>
+          <aside class="video-info">
+            <span class="eyebrow">LOCAL VIDEO</span>
+            <h3>在画面里遇见蓉城</h3>
+            <p>页面已连接当前文件夹中的 3 段 MP4 素材。视频由你手动播放，选择素材即可切换。</p>
+            <div class="video-choices" role="group" aria-label="选择成都导游视频">
+              <button class="video-choice" type="button" data-video-src="3196d4883b2ed27169af16e37f43c080.mp4" data-video-name="素材 01" aria-pressed="true">▶　导游视频素材 01</button>
+              <button class="video-choice" type="button" data-video-src="5ad6553d52b09098c394c2f5a9585b5f.mp4" data-video-name="素材 02" aria-pressed="false">▶　导游视频素材 02</button>
+              <button class="video-choice" type="button" data-video-src="b7d1207e3b19a7e77ee03b5448a35360.mp4" data-video-name="素材 03" aria-pressed="false">▶　导游视频素材 03</button>
+            </div>
+            <p class="video-status" id="videoStatus" aria-live="polite">当前播放：素材 01</p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- 浮动框架：景点详情页以内嵌 srcdoc 加载，不依赖额外页面文件 -->
+    <section class="scenery-section" id="scenery">
+      <div class="container">
+        <div class="section-heading">
+          <span class="eyebrow">SCENIC DETAILS</span>
+          <h2>蜀地风物 · 景点画卷</h2>
+          <p>在浮动框架中点选景点，展开一段成都故事</p>
+        </div>
+        <div class="frame-shell">
+          <div class="frame-caption">
+            <strong>锦城游记 · 景点详情</strong>
+            <span>此处为 iframe 浮动框架，可继续扩展或替换为独立详情页</span>
+          </div>
+          <iframe class="scenery-frame" id="sceneryFrame" title="成都景点详情浮动框架" loading="lazy"></iframe>
+        </div>
+      </div>
+    </section>
+
+    <!-- 景点推荐图片来自 Unsplash，网络可用时自动加载 -->
+    <section class="section" id="attractions">
+      <div class="container">
+        <div class="section-heading">
+          <span class="eyebrow">CITY WALK</span>
+          <h2>成都景点推荐</h2>
+          <p>从千年古迹到城市街巷，收藏成都的多种模样</p>
+        </div>
+        <div class="attractions-grid">
+          <article class="attraction-card">
+            <img src="https://images.unsplash.com/photo-1564349683136-77e08dba1ef7?auto=format&amp;fit=crop&amp;w=900&amp;q=80" alt="熊猫在竹林环境中的照片" loading="lazy" decoding="async">
+            <div class="card-copy">
+              <div class="card-title-row"><h3>大熊猫基地</h3><span class="card-number">01</span></div>
+              <p>走进熊猫的自然家园，近距离观察憨态可掬的大熊猫。建议清晨前往，更容易看到它们活跃进食。</p>
+            </div>
+          </article>
+          <article class="attraction-card">
+            <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/2/26/Chengdu_Kuanzhai_Alley_Touristic_Spot_Relics_%E6%88%90%E9%83%BD%E5%AE%BD%E7%AA%84%E5%B7%B7%E5%AD%90%E6%96%87%E7%89%A9%E5%8F%91%E6%8E%98%E9%81%97%E4%BA%A7.jpg/960px-Chengdu_Kuanzhai_Alley_Touristic_Spot_Relics_%E6%88%90%E9%83%BD%E5%AE%BD%E7%AA%84%E5%B7%B7%E5%AD%90%E6%96%87%E7%89%A9%E5%8F%91%E6%8E%98%E9%81%97%E4%BA%A7.jpg" alt="成都宽窄巷子遗址与文物展示" loading="lazy" decoding="async">
+            <div class="card-copy">
+              <div class="card-title-row"><h3>宽窄巷子</h3><span class="card-number">02</span></div>
+              <p>由宽巷子、窄巷子和井巷子组成的历史街区，青砖院落与特色小店相映成趣，适合慢慢逛、拍拍照。</p>
+            </div>
+          </article>
+          <article class="attraction-card">
+            <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/6/60/Chengdu_Wuhou_ci.jpg/960px-Chengdu_Wuhou_ci.jpg" alt="成都武侯祠建筑" loading="lazy" decoding="async">
+            <div class="card-copy">
+              <div class="card-title-row"><h3>武侯祠</h3><span class="card-number">03</span></div>
+              <p>纪念诸葛亮与蜀汉历史的著名祠庙，红墙竹影幽静雅致。游览时也可顺路漫步旁边的锦里古街。</p>
+            </div>
+          </article>
+          <article class="attraction-card">
+            <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b3/Chengdu_Sichuan_China_Du-Fu-Thatched-Cottage-Park-01.jpg/960px-Chengdu_Sichuan_China_Du-Fu-Thatched-Cottage-Park-01.jpg" alt="成都杜甫草堂园林中的竹木与诗文" loading="lazy" decoding="async">
+            <div class="card-copy">
+              <div class="card-title-row"><h3>杜甫草堂</h3><span class="card-number">04</span></div>
+              <p>诗圣杜甫曾居住于此。园林清幽、竹木成荫，在古朴的建筑与诗词碑刻间感受浓厚的人文气息。</p>
+            </div>
+          </article>
+          <article class="attraction-card">
+            <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3d/Sino-Ocean_Taikoo_Li_Chengdu_5.jpg/960px-Sino-Ocean_Taikoo_Li_Chengdu_5.jpg" alt="成都远洋太古里街区建筑" loading="lazy" decoding="async">
+            <div class="card-copy">
+              <div class="card-title-row"><h3>太古里</h3><span class="card-number">05</span></div>
+              <p>传统街巷与现代商业交融的城市街区。逛街之余，可以打卡大慈寺，感受古今交织的成都日常。</p>
+            </div>
+          </article>
+          <article class="attraction-card">
+            <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a4/Current_Dujiangyan_Irrigation_System_-_panoramio.jpg/960px-Current_Dujiangyan_Irrigation_System_-_panoramio.jpg" alt="都江堰水利工程全景" loading="lazy" decoding="async">
+            <div class="card-copy">
+              <div class="card-title-row"><h3>都江堰</h3><span class="card-number">06</span></div>
+              <p>两千多年前修建并沿用至今的水利工程，展现古人的智慧。可安排一日往返，游览水利工程与青城山。</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 成都美食图片使用美食摄影素材 -->
+    <section class="section food-section" id="food">
+      <div class="container">
+        <div class="section-heading">
+          <span class="eyebrow">TASTE OF CHENGDU</span>
+          <h2>成都美食</h2>
+          <p>麻辣鲜香之外，还有让人回味的街头甜意</p>
+        </div>
+        <div class="food-grid">
+          <article class="food-card">
+            <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4e/Chengdu_Hot_Pot_Yuanyangguo_style_2019.jpg/960px-Chengdu_Hot_Pot_Yuanyangguo_style_2019.jpg" alt="成都鸳鸯火锅" loading="lazy" decoding="async">
+            <div><h3>四川火锅</h3><p>红汤翻滚，麻辣鲜香；毛肚、鸭肠是经典搭配。</p></div>
+          </article>
+          <article class="food-card">
+            <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&amp;fit=crop&amp;w=700&amp;q=80" alt="丰富的街头美食与串串食材" loading="lazy" decoding="async">
+            <div><h3>串串香</h3><p>竹签串起各色食材，边烫边吃，热闹又过瘾。</p></div>
+          </article>
+          <article class="food-card">
+            <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ac/Dandan_noodles_%28%E6%93%94%E6%93%94%E9%BA%B5%29.jpg/960px-Dandan_noodles_%28%E6%93%94%E6%93%94%E9%BA%B5%29.jpg" alt="一碗担担面" loading="lazy" decoding="async">
+            <div><h3>担担面</h3><p>面条筋道，配上肉臊与香辣调料，滋味浓郁。</p></div>
+          </article>
+          <article class="food-card">
+            <img src="https://images.unsplash.com/photo-1552611052-33e04de081de?auto=format&amp;fit=crop&amp;w=700&amp;q=80" alt="香辣风味的中式菜肴" loading="lazy" decoding="async">
+            <div><h3>麻辣兔头</h3><p>卤香入味、麻辣鲜香，是成都颇具代表性的风味小吃。</p></div>
+          </article>
+          <article class="food-card">
+            <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&amp;fit=crop&amp;w=700&amp;q=80" alt="清爽的甜品与水果配料" loading="lazy" decoding="async">
+            <div><h3>红糖冰粉</h3><p>冰凉爽滑，淋上红糖，再加山楂与糍粑，清甜解辣。</p></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 三天两晚简易行程，具体安排可按交通与个人兴趣调整 -->
+    <section class="section itinerary-section" id="itinerary">
+      <div class="container">
+        <div class="section-heading">
+          <span class="eyebrow">3 DAYS · 2 NIGHTS</span>
+          <h2>成都三天两晚行程</h2>
+          <p>节奏轻松不赶路，把经典景点与成都生活都安排进来</p>
+        </div>
+        <div class="itinerary">
+          <article class="day-card">
+            <span class="day-label">第一天 · 初见成都</span>
+            <h3>古巷漫步，感受烟火</h3>
+            <ul>
+              <li>上午：抵达成都，入住并稍作休息</li>
+              <li>下午：宽窄巷子漫步、品尝特色小吃</li>
+              <li>晚上：锦里古街逛夜景，体验川味晚餐</li>
+              <li>住宿：市区（春熙路或天府广场附近）</li>
+            </ul>
+          </article>
+          <article class="day-card">
+            <span class="day-label">第二天 · 熊猫与古韵</span>
+            <h3>看熊猫，访草堂</h3>
+            <ul>
+              <li>上午：早点出发，游览成都大熊猫繁育研究基地</li>
+              <li>下午：参观武侯祠与杜甫草堂（二选一或视体力安排）</li>
+              <li>晚上：春熙路、太古里逛街，享用成都火锅</li>
+              <li>住宿：市区同一酒店，减少行李搬动</li>
+            </ul>
+          </article>
+          <article class="day-card">
+            <span class="day-label">第三天 · 山水返程</span>
+            <h3>都江堰一日游</h3>
+            <ul>
+              <li>上午：乘车前往都江堰，参观古代水利工程</li>
+              <li>下午：游览南桥及周边街区，按返程时间安排</li>
+              <li>傍晚：返回成都，结束三天两晚旅程</li>
+              <li>提示：也可将都江堰替换为市区自由活动</li>
+            </ul>
+          </article>
+        </div>
+        <p class="trip-note">小提示：景点开放时间与交通安排可能变化，出发前请查询官方信息并预留路上时间。</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- 联系与制作信息 -->
+  <footer class="site-footer" id="contact">
+    <div class="container">
+      <p class="footer-title">天府之国·成都</p>
+      <p>感谢浏览，祝你在成都度过一段愉快的时光。</p>
+      <p>制作人：胡洪铭</p>
+      <p class="image-credits">图片来源：
+        <a href="https://commons.wikimedia.org/wiki/File:Chengdu_Kuanzhai_Alley_Touristic_Spot_Relics_%E6%88%90%E9%83%BD%E5%AE%BD%E7%AA%84%E5%B7%B7%E5%AD%90%E6%96%87%E7%89%A9%E5%8F%91%E6%8E%98%E9%81%97%E4%BA%A7.jpg" target="_blank" rel="noopener noreferrer">宽窄巷子遗址（Breaknet2025，CC BY 4.0）</a>、
+        <a href="https://commons.wikimedia.org/wiki/File:Chengdu_Wuhou_ci.jpg" target="_blank" rel="noopener noreferrer">武侯祠（Gisling，CC BY 2.5）</a>、
+        <a href="https://commons.wikimedia.org/wiki/File:Chengdu_Sichuan_China_Du-Fu-Thatched-Cottage-Park-01.jpg" target="_blank" rel="noopener noreferrer">杜甫草堂（CEphoto, Uwe Aranas，CC BY-SA 3.0）</a>、
+        <a href="https://commons.wikimedia.org/wiki/File:Sino-Ocean_Taikoo_Li_Chengdu_5.jpg" target="_blank" rel="noopener noreferrer">太古里（EditQ，CC0）</a>、
+        <a href="https://commons.wikimedia.org/wiki/File:Current_Dujiangyan_Irrigation_System_-_panoramio.jpg" target="_blank" rel="noopener noreferrer">都江堰（Colin W，CC BY-SA 3.0）</a>、
+        <a href="https://commons.wikimedia.org/wiki/File:Chengdu_Hot_Pot_Yuanyangguo_style_2019.jpg" target="_blank" rel="noopener noreferrer">成都火锅（Breaknet2025，CC BY 4.0）</a>、
+        <a href="https://commons.wikimedia.org/wiki/File:Dandan_noodles_(%E6%93%94%E6%93%94%E9%BA%B5).jpg" target="_blank" rel="noopener noreferrer">担担面（NeoBatfreak，CC BY-SA 4.0）</a>。
+      </p>
+    </div>
+  </footer>
+  <!-- 可拖拽宣传海报浮层，层级高于景点 iframe；拖动顶部把手即可移动 -->
+  <aside class="poster" id="chengduPoster" aria-label="成都旅游宣传海报">
+    <div class="poster-grip" id="posterGrip">
+      <span>✦ 拖动此处移动海报 ✦</span>
+      <button class="poster-close" id="posterClose" type="button" aria-label="关闭宣传海报">×</button>
+    </div>
+    <div class="poster-content">
+      <span class="poster-seal">蓉</span>
+      <h2 class="poster-title">锦城 · 成都</h2>
+      <p class="poster-subtitle">天府之国　慢享蓉城</p>
+      <div class="poster-art" aria-hidden="true">
+        <span>🏮</span><span>🐼</span><span>🎭</span><span>🍲</span><span>🍵</span>
+      </div>
+      <p class="poster-line">逛锦里灯影 · 寻巷陌茶香 · 品巴蜀烟火</p>
+      <p class="poster-tags">宽窄巷子　｜　熊猫故乡　｜　川味成都</p>
+    </div>
+  </aside>
+  <button class="poster-launcher" id="posterLauncher" type="button" hidden>展开成都海报</button>
+
+  <script>
+    // iframe 使用同文件内的景点详情页面，无需额外 HTML 文件或第三方库。
+    const sceneryFrame = document.getElementById("sceneryFrame");
+    sceneryFrame.srcdoc = `<!DOCTYPE html>
+      <html lang="zh-CN">
+      <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link rel="stylesheet" href="景点详情.css">
+      </head>
+      <body>
+        <div class="layout">
+          <nav class="menu" aria-label="选择景点">
+            <h2>游览目录</h2>
+            <button class="spot-button active" data-spot="panda">🐼 熊猫基地</button>
+            <button class="spot-button" data-spot="jinli">🏮 锦里古街</button>
+            <button class="spot-button" data-spot="kuanzhai">🏯 宽窄巷子</button>
+            <button class="spot-button" data-spot="wuhou">📜 武侯祠</button>
+            <button class="spot-button" data-spot="dujiangyan">🌿 都江堰</button>
+            <button class="spot-button" data-spot="teahouse">🍵 人民公园</button>
+          </nav>
+          <main class="detail" id="detailPanel" aria-live="polite"></main>
+        </div>
+        <script>
+          const spotInfo = {
+            panda: ["大熊猫繁育研究基地", "走进竹林环绕的熊猫家园，观察大熊猫悠闲进食、嬉戏玩耍。建议清晨入园，按园区路线游览并留意开放公告。", "推荐：上午游览 · 熊猫与竹林"],
+            jinli: ["锦里古街", "红灯笼映照着青瓦古街，茶馆、戏台与川味小吃汇成热闹的巴蜀风情。夜晚灯火亮起时，更适合慢慢散步感受锦城夜色。", "推荐：傍晚漫步 · 灯影与川味"],
+            kuanzhai: ["宽窄巷子", "宽巷子、窄巷子与井巷子串起老成都的院落记忆。看青砖飞檐，逛特色小店，也可以找一间茶馆坐下来听一段闲谈。", "推荐：慢游街巷 · 体验盖碗茶"],
+            wuhou: ["武侯祠", "红墙夹道、翠竹掩映，这里承载着三国历史与诸葛亮文化。游览之后可步行前往锦里，把古迹与市井风情连成一程。", "推荐：历史人文 · 与锦里连游"],
+            dujiangyan: ["都江堰", "两千多年前的水利工程至今仍发挥作用，鱼嘴、飞沙堰与宝瓶口共同展现古人的治水智慧。安排一整天游览更从容。", "推荐：预留一日 · 山水与古堰"],
+            teahouse: ["人民公园与鹤鸣茶社", "在城市绿荫里找一张竹椅，点一盏盖碗茶，听茶盖轻响，看成都人悠然聊天。这里最能体验成都松弛自在的生活气息。", "推荐：午后小坐 · 一盏盖碗茶"]
+          };
+          const detailPanel = document.getElementById("detailPanel");
+          const spotButtons = document.querySelectorAll(".spot-button");
+          function showSpot(key) {
+            const info = spotInfo[key];
+            if (!info) return;
+            detailPanel.innerHTML = '<span class="label">锦城游记 · 景点介绍</span><h1>' + info[0] + '</h1><p>' + info[1] + '</p><span class="detail-tip">' + info[2] + '</span><div class="details-art" aria-hidden="true"><span>🏮</span><span>🎋</span><span>🐼</span><span>🍵</span></div>';
+            spotButtons.forEach(function (button) {
+              button.classList.toggle("active", button.dataset.spot === key);
+            });
+          }
+          spotButtons.forEach(function (button) {
+            button.addEventListener("click", function () {
+              showSpot(button.dataset.spot);
+            });
+          });
+          showSpot("panda");
+        <\/script>
+      </body>
+      </html>`;
+
+    // 视频选择按钮切换同目录中的本地 MP4，并同步更新当前素材提示。
+    const guideVideo = document.getElementById("guideVideo");
+    const guideVideoSource = document.getElementById("guideVideoSource");
+    const videoStatus = document.getElementById("videoStatus");
+    const videoChoices = document.querySelectorAll(".video-choice");
+
+    videoChoices.forEach(function (button) {
+      button.addEventListener("click", function () {
+        guideVideoSource.src = button.dataset.videoSrc;
+        guideVideo.load();
+        videoChoices.forEach(function (choice) {
+          choice.setAttribute("aria-pressed", String(choice === button));
+        });
+        videoStatus.textContent = "当前播放：" + button.dataset.videoName;
+        document.querySelector(".video-caption strong").textContent = "成都导游视频 · " + button.dataset.videoName;
+      });
+    });
+
+    guideVideo.addEventListener("error", function () {
+      videoStatus.textContent = "视频加载失败，请确认 MP4 文件与 HTML 文件放在同一文件夹。";
+    });
+
+    // 指针事件兼容鼠标和触屏拖动，并将海报限制在当前窗口范围内。
+    const poster = document.getElementById("chengduPoster");
+    const posterGrip = document.getElementById("posterGrip");
+    const posterClose = document.getElementById("posterClose");
+    const posterLauncher = document.getElementById("posterLauncher");
+    let dragOffsetX = 0;
+    let dragOffsetY = 0;
+
+    posterGrip.addEventListener("pointerdown", function (event) {
+      if (event.target === posterClose) return;
+      const rect = poster.getBoundingClientRect();
+      dragOffsetX = event.clientX - rect.left;
+      dragOffsetY = event.clientY - rect.top;
+      poster.style.right = "auto";
+      poster.style.bottom = "auto";
+      poster.style.left = rect.left + "px";
+      poster.style.top = rect.top + "px";
+      posterGrip.setPointerCapture(event.pointerId);
+      event.preventDefault();
+    });
+
+    posterGrip.addEventListener("pointermove", function (event) {
+      if (!posterGrip.hasPointerCapture(event.pointerId)) return;
+      const maxLeft = Math.max(0, window.innerWidth - poster.offsetWidth);
+      const maxTop = Math.max(0, window.innerHeight - poster.offsetHeight);
+      const left = Math.min(maxLeft, Math.max(0, event.clientX - dragOffsetX));
+      const top = Math.min(maxTop, Math.max(0, event.clientY - dragOffsetY));
+      poster.style.left = left + "px";
+      poster.style.top = top + "px";
+    });
+
+    posterClose.addEventListener("click", function () {
+      poster.hidden = true;
+      posterLauncher.hidden = false;
+    });
+
+    posterLauncher.addEventListener("click", function () {
+      poster.hidden = false;
+      posterLauncher.hidden = true;
+    });
+  </script>
+</body>
+</html>
